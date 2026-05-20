@@ -1,0 +1,39 @@
+/* pages/add-bill/add-bill.acss */
+.container {
+  padding: 30rpx;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+.form-group {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx 30rpx;
+}
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+.picker-value {
+  font-size: 32rpx;
+  color: #333;
+  padding: 12rpx 0;
+}
+.input-field {
+  width: 100%;
+  font-size: 32rpx;
+  padding: 12rpx 0;
+}
+.submit-btn {
+  margin-top: 60rpx;
+  background-color: #1677ff;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  padding: 24rpx 0;
+  border: none;
+}
+.submit-btn:active {
+  background-color: #0958d9;
+}

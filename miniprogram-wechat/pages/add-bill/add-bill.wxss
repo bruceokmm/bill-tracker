@@ -1,0 +1,31 @@
+.form-group {
+  background-color: #fff;
+  border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  padding: 20rpx 30rpx;
+}
+.form-label {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+.picker-value {
+  font-size: 32rpx;
+  color: #333;
+  padding: 12rpx 0;
+}
+.input-field {
+  width: 100%;
+  font-size: 32rpx;
+  padding: 12rpx 0;
+  background: transparent;
+}
+.submit-btn {
+  margin-top: 60rpx;
+  background-color: #07c160;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  padding: 24rpx 0;
+  border: none;
+}

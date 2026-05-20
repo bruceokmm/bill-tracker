@@ -1,0 +1,62 @@
+<!-- pages/bill-detail/bill-detail.axml -->
+<view class="container" a:if="{{!loading && bill}}">
+  <!-- 金额卡片 -->
+  <view class="amount-card">
+    <view class="amount-type {{bill.type}}">
+      <text>{{typeText}}</text>
+    </view>
+    <view class="amount-value">
+      <text class="currency">¥</text>
+      <text class="number">{{amountYuan}}</text>
+    </view>
+    <view class="amount-category">{{bill.category}}</view>
+  </view>
+
+  <!-- 详细信息列表 -->
+  <view class="info-list">
+    <view class="info-item">
+      <view class="info-label">商家</view>
+      <view class="info-value">{{bill.merchant || '无'}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">支付方式</view>
+      <view class="info-value">
+        <text a:if="{{bill.paymentMethod === 'wechat'}}">微信支付</text>
+        <text a:elif="{{bill.paymentMethod === 'alipay'}}">支付宝支付</text>
+        <text a:else>手动记账</text>
+      </view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">交易时间</view>
+      <view class="info-value">{{formattedDate}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">订单号</view>
+      <view class="info-value">{{bill.orderId || '无'}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">备注</view>
+      <view class="info-value">{{bill.note || '无'}}</view>
+    </view>
+    <view class="info-item">
+      <view class="info-label">创建时间</view>
+      <view class="info-value">{{bill.createdAt}}</view>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="action-buttons">
+    <button class="btn-edit" onTap="goToEdit">编辑</button>
+    <button class="btn-delete" onTap="handleDelete">删除</button>
+  </view>
+</view>
+
+<!-- 加载中状态 -->
+<view class="loading-container" a:if="{{loading}}">
+  <view class="loading-text">加载中...</view>
+</view>
+
+<!-- 空状态（正常情况下不会出现） -->
+<view class="empty-state" a:if="{{!loading && !bill}}">
+  <text>账单不存在或已被删除</text>
+</view>

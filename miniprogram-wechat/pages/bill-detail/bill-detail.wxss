@@ -1,0 +1,40 @@
+.amount-card {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 32rpx;
+  padding: 48rpx;
+  text-align: center;
+  color: #fff;
+  margin-bottom: 30rpx;
+}
+.amount-value { font-size: 80rpx; font-weight: bold; margin: 20rpx 0; }
+.amount-category { background: rgba(255,255,255,0.2); display: inline-block; padding: 8rpx 24rpx; border-radius: 60rpx; font-size: 28rpx; }
+.info-list {
+  background: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 40rpx;
+}
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+.info-item:last-child { border-bottom: none; }
+.label { color: #888; font-size: 28rpx; }
+.value { color: #333; font-size: 28rpx; font-weight: 500; text-align: right; max-width: 60%; word-break: break-all; }
+.action-buttons {
+  display: flex;
+  gap: 30rpx;
+}
+.btn-edit, .btn-delete {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  text-align: center;
+  border: none;
+}
+.btn-edit { background-color: #07c160; color: #fff; }
+.btn-delete { background-color: #fff; color: #ff4d4f; border: 2rpx solid #ff4d4f; }

@@ -1,0 +1,159 @@
+/* app.acss */
+
+/* 页面容器基础样式 */
+page {
+  background-color: #f8f8f8;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* 盒模型重置 */
+view, text, image, button, input, picker {
+  box-sizing: border-box;
+}
+
+/* 通用容器类 */
+.container {
+  min-height: 100vh;
+  padding: 20rpx 30rpx;
+  background-color: #f8f8f8;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: #fff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+/* 常用按钮样式 */
+.btn-primary {
+  background-color: #1677ff;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  text-align: center;
+  border: none;
+}
+
+.btn-primary:active {
+  background-color: #0958d9;
+}
+
+.btn-default {
+  background-color: #fff;
+  color: #333;
+  border: 2rpx solid #ddd;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+.btn-danger {
+  background-color: #ff4d4f;
+  color: #fff;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  padding: 20rpx 0;
+  text-align: center;
+}
+
+/* 表单输入框 */
+.input-field {
+  background-color: #f5f5f5;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  width: 100%;
+  border: none;
+  margin-bottom: 20rpx;
+}
+
+/* 分割线 */
+.divider {
+  text-align: center;
+  color: #999;
+  font-size: 28rpx;
+  margin: 30rpx 0;
+  position: relative;
+}
+.divider::before,
+.divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 30%;
+  height: 2rpx;
+  background-color: #eee;
+}
+.divider::before {
+  left: 0;
+}
+.divider::after {
+  right: 0;
+}
+
+/* 账单条目通用样式 */
+.bill-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 24rpx 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+.bill-left {
+  flex: 1;
+}
+.bill-category {
+  font-size: 32rpx;
+  font-weight: 500;
+  display: block;
+  margin-bottom: 8rpx;
+}
+.bill-merchant {
+  font-size: 26rpx;
+  color: #999;
+}
+.bill-right {
+  text-align: right;
+}
+.bill-amount {
+  font-size: 36rpx;
+  font-weight: 600;
+  display: block;
+}
+.bill-amount.expense {
+  color: #ff4d4f;
+}
+.bill-amount.income {
+  color: #52c41a;
+}
+.bill-date {
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: 8rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #bbb;
+  font-size: 28rpx;
+}
+
+/* 加载更多 */
+.loading-more,
+.no-more {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #aaa;
+  font-size: 26rpx;
+}

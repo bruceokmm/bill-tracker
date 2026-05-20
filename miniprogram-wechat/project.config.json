@@ -1,0 +1,21 @@
+{
+  "description": "扫码付款记账小程序",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "newFeature": true,
+    "autoAudits": false,
+    "checkSiteMap": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.19.4",
+  "appid": "你的微信小程序AppID",
+  "projectname": "bill-tracker-wechat",
+  "condition": {}
+}

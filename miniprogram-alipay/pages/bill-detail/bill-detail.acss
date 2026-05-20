@@ -1,0 +1,124 @@
+/* pages/bill-detail/bill-detail.acss */
+.container {
+  padding: 30rpx;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+}
+
+/* 金额卡片 */
+.amount-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 32rpx;
+  padding: 48rpx 30rpx;
+  margin-bottom: 30rpx;
+  color: #fff;
+  text-align: center;
+  box-shadow: 0 12rpx 24rpx rgba(0, 0, 0, 0.1);
+}
+.amount-type {
+  font-size: 32rpx;
+  opacity: 0.9;
+  margin-bottom: 20rpx;
+}
+.amount-type.expense {
+  /* 支出无特殊标记 */
+}
+.amount-type.income {
+  /* 收入无特殊标记 */
+}
+.amount-value {
+  font-size: 80rpx;
+  font-weight: bold;
+  line-height: 1.2;
+  margin-bottom: 20rpx;
+}
+.amount-value .currency {
+  font-size: 48rpx;
+  margin-right: 8rpx;
+}
+.amount-category {
+  font-size: 32rpx;
+  background-color: rgba(255, 255, 255, 0.2);
+  display: inline-block;
+  padding: 8rpx 24rpx;
+  border-radius: 60rpx;
+}
+
+/* 信息列表 */
+.info-list {
+  background-color: #fff;
+  border-radius: 24rpx;
+  overflow: hidden;
+  margin-bottom: 40rpx;
+}
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+}
+.info-item:last-child {
+  border-bottom: none;
+}
+.info-label {
+  font-size: 28rpx;
+  color: #888;
+}
+.info-value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  text-align: right;
+  max-width: 60%;
+  word-break: break-all;
+}
+
+/* 操作按钮 */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 30rpx;
+  margin-top: 20rpx;
+}
+.btn-edit,
+.btn-delete {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  text-align: center;
+  border: none;
+}
+.btn-edit {
+  background-color: #1677ff;
+  color: #fff;
+}
+.btn-edit:active {
+  background-color: #0958d9;
+}
+.btn-delete {
+  background-color: #fff;
+  color: #ff4d4f;
+  border: 2rpx solid #ff4d4f;
+}
+.btn-delete:active {
+  background-color: #fff2f0;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.loading-text {
+  font-size: 32rpx;
+  color: #888;
+}
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #bbb;
+  font-size: 28rpx;
+}

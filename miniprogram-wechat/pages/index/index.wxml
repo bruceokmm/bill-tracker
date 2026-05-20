@@ -1,0 +1,26 @@
+<view class="container">
+  <view class="scan-area" bindtap="scanQRCode">
+    <image class="scan-icon" src="/images/scan.png" mode="aspectFit"></image>
+    <text class="scan-text">扫一扫付款</text>
+    <text class="scan-hint">支持微信/支付宝收款码</text>
+  </view>
+  <view class="divider">或</view>
+  <button class="btn-primary" bindtap="addManually">手动记账</button>
+  <view class="recent-bills">
+    <view class="section-title">最近账单</view>
+    <block wx:for="{{recentBills}}" wx:key="_id">
+      <view class="bill-item" bindtap="goToDetail" data-id="{{item._id}}">
+        <view class="bill-left">
+          <text class="bill-category">{{item.category}}</text>
+          <text class="bill-merchant">{{item.merchant || '扫码支付'}}</text>
+        </view>
+        <view class="bill-right">
+          <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">
+            {{item.type === 'expense' ? '-' : '+'}}¥{{(item.amount / 100).toFixed(2)}}
+          </text>
+          <text class="bill-date">{{item.transactionDate}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

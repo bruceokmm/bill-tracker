@@ -1,0 +1,27 @@
+{
+  "miniprogramRoot": "./",
+  "projectname": "bill-tracker-alipay",
+  "description": "扫码付款记账小程序（支付宝版）",
+  "appid": "2021000000000000",   // 这里填入你自己的支付宝小程序 AppID，开发时可先填体验版ID
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "postcss": true,
+    "minified": true,
+    "scopeDataCheck": false,
+    "checkSiteMap": false,
+    "autoAudits": false
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.0.0",
+  "packOptions": {
+    "ignore": [],
+    "include": []
+  },
+  "scripts": {
+    "beforeCompile": "",
+    "beforePreview": "",
+    "beforeUpload": ""
+  },
+  "condition": {}
+}

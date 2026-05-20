@@ -1,0 +1,36 @@
+<view class="container">
+  <view class="header">
+    <text class="title">扫码付款记账</text>
+    <text class="subtitle">支持支付宝/微信收款码</text>
+  </view>
+  
+  <view class="scan-area" onTap="scanQRCode">
+    <image class="scan-icon" src="/images/scan.png"></image>
+    <text class="scan-text">扫一扫付款</text>
+    <text class="scan-hint">扫描支付宝或微信收款码</text>
+  </view>
+  
+  <view class="divider">或</view>
+  
+  <view class="manual-area">
+    <button class="manual-btn" onTap="addManually">手动记账</button>
+  </view>
+  
+  <view class="recent-bills">
+    <view class="section-title">最近账单</view>
+    <block a:for="{{recentBills}}" a:key="index">
+      <view class="bill-item" onTap="goToDetail" data-id="{{item._id}}">
+        <view class="bill-left">
+          <text class="bill-category">{{item.category}}</text>
+          <text class="bill-merchant">{{item.merchant || '扫码支付'}}</text>
+        </view>
+        <view class="bill-right">
+          <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">
+            {{item.type === 'expense' ? '-' : '+'}}¥{{item.amount / 100}}
+          </text>
+          <text class="bill-date">{{item.transactionDate}}</text>
+        </view>
+      </view>
+    </block>
+  </view>
+</view>

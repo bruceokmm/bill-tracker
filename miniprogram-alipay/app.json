@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bills/bills",
+    "pages/bill-detail/bill-detail",
+    "pages/add-bill/add-bill",
+    "pages/summary/summary"
+  ],
+  "window": {
+    "defaultTitle": "扫码记账",
+    "titleBarColor": "#ffffff",
+    "backgroundColor": "#f5f5f5",
+    "pullRefresh": false
+  },
+  "tabBar": {
+    "textColor": "#7f7f7f",
+    "selectedColor": "#07c160",
+    "backgroundColor": "#ffffff",
+    "items": [
+      {
+        "pagePath": "pages/index/index",
+        "name": "首页",
+        "icon": "images/tab_home.png",
+        "activeIcon": "images/tab_home_active.png"
+      },
+      {
+        "pagePath": "pages/bills/bills",
+        "name": "账单",
+        "icon": "images/tab_bill.png",
+        "activeIcon": "images/tab_bill_active.png"
+      },
+      {
+        "pagePath": "pages/summary/summary",
+        "name": "统计",
+        "icon": "images/tab_stats.png",
+        "activeIcon": "images/tab_stats_active.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+<view class="container">
+  <view class="form-group">
+    <view class="form-label">类型</view>
+    <picker mode="selector" range="{{typeOptions}}" bindchange="onTypeChange">
+      <view class="picker-value">{{typeOptions[formData.type === 'expense' ? 0 : 1]}}</view>
+    </picker>
+  </view>
+  <view class="form-group">
+    <view class="form-label">金额（元）</view>
+    <input class="input-field" type="digit" placeholder="请输入金额" value="{{formData.amount}}" bindinput="onAmountInput" />
+  </view>
+  <view class="form-group">
+    <view class="form-label">分类</view>
+    <picker mode="selector" range="{{categoryOptions}}" bindchange="onCategoryChange">
+      <view class="picker-value">{{formData.category}}</view>
+    </picker>
+  </view>
+  <view class="form-group">
+    <view class="form-label">商家</view>
+    <input class="input-field" placeholder="选填" value="{{formData.merchant}}" bindinput="onMerchantInput" />
+  </view>
+  <view class="form-group">
+    <view class="form-label">日期</view>
+    <picker mode="date" value="{{dateValue}}" bindchange="onDateChange">
+      <view class="picker-value">{{dateValue}}</view>
+    </picker>
+  </view>
+  <view class="form-group">
+    <view class="form-label">备注</view>
+    <input class="input-field" placeholder="选填" value="{{formData.note}}" bindinput="onNoteInput" />
+  </view>
+  <button class="submit-btn" bindtap="handleSubmit">{{isEdit ? '保存修改' : '添加账单'}}</button>
+</view>

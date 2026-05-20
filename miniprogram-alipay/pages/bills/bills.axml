@@ -1,0 +1,31 @@
+<view class="container">
+  <view class="filter-bar">
+    <picker mode="selector" range="{{typeOptions}}" onChange="onTypeChange">
+      <view class="filter-item">{{selectedType || '全部类型'}}</view>
+    </picker>
+    <picker mode="selector" range="{{categoryOptions}}" onChange="onCategoryChange">
+      <view class="filter-item">{{selectedCategory || '全部分类'}}</view>
+    </picker>
+  </view>
+  <scroll-view scroll-y class="bill-list" onScrollToLower="loadMore">
+    <block a:for="{{bills}}" a:key="_id">
+      <view class="bill-item" onTap="goToDetail" data-id="{{item._id}}">
+        <view class="bill-left">
+          <text class="bill-category">{{item.category}}</text>
+          <text class="bill-date">{{item.transactionDate}}</text>
+        </view>
+        <view class="bill-right">
+          <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">
+            {{item.type === 'expense' ? '-' : '+'}}¥{{(item.amount / 100).toFixed(2)}}
+          </text>
+        </view>
+      </view>
+    </block>
+    <view a:if="{{loading}}" class="loading-more">加载中...</view>
+    <view a:if="{{!hasMore && bills.length > 0}}" class="no-more">没有更多了</view>
+    <view a:if="{{bills.length === 0 && !loading}}" class="empty-state">
+      <text>暂无账单记录</text>
+      <button size="mini" onTap="scanQRCode">去扫码</button>
+    </view>
+  </scroll-view>
+</view>

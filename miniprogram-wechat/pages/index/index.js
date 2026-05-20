@@ -3,7 +3,15 @@ Page({
   data: { recentBills: [] },
   onShow() { this.loadRecentBills(); },
   async loadRecentBills() {
-    try { const bills = await getBills({ page: 1, limit: 5 }); this.setData({ recentBills: bills || [] }); } catch(e) { console.error(e); }
+    try { 
+      const bills = await getBills({ page: 1, limit: 5 });
+      const formatted = bills.map(item => ({
+        ...item,
+        amountDisplay: (item.amount / 100).toFixed(2),
+        amountPrefix: item.type === 'expense' ? '-' : '+'
+      }));
+      this.setData({ recentBills: formatted || [] }); 
+    } catch(e) { console.error(e); }
   },
   scanQRCode() {
     wx.scanCode({ onlyFromCamera: true, success: (res) => { this.processPayment(res.result); }, fail: () => { wx.showToast({ title: '扫码取消', icon: 'none' }); } });

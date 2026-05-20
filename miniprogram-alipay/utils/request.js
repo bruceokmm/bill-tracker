@@ -1,5 +1,5 @@
-const BASE_URL = 'https://你的后端域名.onrender.com/api';
-const getBillById = (id) => request(`/bills/${id}`, 'GET');
+const app = getApp();
+const BASE_URL = app.globalData.apiBaseUrl;
 
 const request = (url, method, data) => {
   return new Promise((resolve, reject) => {
@@ -12,11 +12,12 @@ const request = (url, method, data) => {
         'x-user-id': my.getStorageSync({ key: 'userId' }).data || 'demo_user_001',
       },
       success: (res) => {
-        // 支付宝返回的数据在 res.data 里
         if (res.data && res.data.code === 0) {
           resolve(res.data.data);
         } else {
-          reject(res.data?.msg || '请求失败');
+          // 唔可以用 ?. ，要改传统写法
+          const errMsg = res.data && res.data.msg ? res.data.msg : '请求失败';
+          reject(errMsg);
         }
       },
       fail: (err) => {
@@ -32,6 +33,6 @@ module.exports = {
   createBill: (data) => request('/bills', 'POST', data),
   updateBill: (id, data) => request(`/bills/${id}`, 'PUT', data),
   deleteBill: (id) => request(`/bills/${id}`, 'DELETE'),
+  getBillById: (id) => request(`/bills/${id}`, 'GET'),
   getSummary: (year, month) => request(`/bills/summary/overview?year=${year}&month=${month}`, 'GET'),
-  getBillById,
 };

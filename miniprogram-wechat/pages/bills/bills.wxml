@@ -16,7 +16,7 @@
         </view>
         <view class="bill-right">
           <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">
-            {{item.type === 'expense' ? '-' : '+'}}¥{{(item.amount / 100).toFixed(2)}}
+            <text class="bill-amount">{{item.amountPrefix}}¥{{item.amountDisplay}}</text>
           </text>
         </view>
       </view>

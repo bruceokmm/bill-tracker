@@ -10,6 +10,12 @@ Page({
       const params = { page: this.data.page, limit: 20, type: this.data.selectedType === '支出' ? 'expense' : (this.data.selectedType === '收入' ? 'income' : ''), category: this.data.selectedCategory === '全部' ? '' : this.data.selectedCategory };
       const res = await getBills(params);
       const newBills = reset ? res : [...this.data.bills, ...res];
+const formattedBills = newBills.map(item => ({
+  ...item,
+  amountDisplay: (item.amount / 100).toFixed(2),
+  amountPrefix: item.type === 'expense' ? '-' : '+'
+}));
+this.setData({ bills: formattedBills, hasMore:res.length ===20,loading:false,page:this.data.page + 1 });
       this.setData({ bills: newBills, hasMore: res.length === 20, loading: false, page: this.data.page + 1 });
     } catch(e) { this.setData({ loading: false }); wx.showToast({ title: '加载失败', icon: 'none' }); }
   },

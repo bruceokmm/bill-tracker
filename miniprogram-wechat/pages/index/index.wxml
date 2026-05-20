@@ -15,9 +15,7 @@
           <text class="bill-merchant">{{item.merchant || '扫码支付'}}</text>
         </view>
         <view class="bill-right">
-          <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">
-            {{item.type === 'expense' ? '-' : '+'}}¥{{(item.amount / 100).toFixed(2)}}
-          </text>
+          <text class="bill-amount {{item.type === 'expense' ? 'expense' : 'income'}}">{{item.amountPrefix}}¥{{item.amountDisplay}}</text>
           <text class="bill-date">{{item.transactionDate}}</text>
         </view>
       </view>
